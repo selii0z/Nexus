@@ -42,6 +42,8 @@ jobs:
         run: python3 patches/rc5_wallpapers.py project
       - name: Apply RC6 native profile renderer
         run: python3 patches/rc6_profiles.py project
+      - name: Apply RC7 unified portraits and inspection
+        run: python3 patches/rc7_inspection.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -57,6 +59,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc6-jar
+          name: NEXUS-rc7-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
