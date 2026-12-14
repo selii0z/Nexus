@@ -22,6 +22,8 @@ jobs:
         run: python3 patches/dev15_ui.py project
       - name: Apply DEV17 UI refinement
         run: python3 patches/dev16_secondary.py project
+      - name: Apply DEV18 display modes
+        run: python3 patches/dev18_views.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -37,6 +39,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-dev17-jar
+          name: NEXUS-dev18-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
