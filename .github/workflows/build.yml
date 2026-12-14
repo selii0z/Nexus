@@ -1,0 +1,37 @@
+name: Build NEXUS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'NEXUS-dev13-sources.zip'
+      - '.github/workflows/build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check archive
+        run: |
+          test -f NEXUS-dev13-sources.zip || { echo "Upload NEXUS-dev13-sources.zip at the repository root first."; exit 1; }
+          unzip -q NEXUS-dev13-sources.zip -d project
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+      - name: Test Java core
+        working-directory: project
+        run: bash tests/run-core-tests.sh
+      - name: Build NeoForge mod
+        working-directory: project
+        run: gradle build --stacktrace --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-dev13-jar
+          path: project/build/libs/*.jar
+          if-no-files-found: error
