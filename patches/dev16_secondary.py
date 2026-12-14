@@ -89,16 +89,16 @@ replace_method('    private void initSmart()', '    private boolean organizing',
         int w=Math.max(35,(width-28)/2);
         btn("Retour",12,29,w,()->{smartOpen=false;rebuildWidgets();});
         btn("Objectif suivant",14+w,29,w,()->{selectedGoal=nextProfile(profiles.goals().keySet(),selectedGoal);smartGoal=profiles.goals().get(selectedGoal);smartGoalName=selectedGoal;smartCounts=SmartViews.counts(data,smartGoal);});
-        var cats=SmartViews.Category.values();int h=smartTileHeight();
+        var cats=SmartViews.Category.values();int cols=height<250&&width>=400?4:2; w=Math.max(35,(width-24-(cols-1)*4)/cols);int h=Math.max(27,Math.min(56,(height-90)/((cats.length+cols-1)/cols)-4));
         for(int i=0;i<cats.length;i++){
-            var c=cats[i];int x=12+(i%2)*(w+2),y=68+(i/2)*(h+4);
-            var button=new Button(x,y,w,h,Component.literal(smartLabel(c)),b->selectSmart(c),Button.DEFAULT_NARRATION){
+            var c=cats[i];int x=12+(i%cols)*(w+4),y=68+(i/cols)*(h+4);
+            var button=new Button(x,y,w,h,Component.literal(smartLabel(c)),b->selectSmart(c),supplier->supplier.get()){
                 @Override protected void renderWidget(GuiGraphics g,int mx,int my,float delta){
                     int xx=getX(),yy=getY(),ww=getWidth(),hh=getHeight(),accent=smartAccent(c);
                     boolean hot=isHoveredOrFocused(),sel=c==smartCategory;
                     panel(g,xx,yy,ww,hh,hot||sel?accent:EDGE);
                     g.fill(xx+1,yy+1,xx+4,yy+hh-1,accent);
-                    line(g,smartLabel(c),xx+9,yy+6,ww-18,TEXT);
+                    drawNavIcon(g,categoryIcon(c),xx+8,yy+5,accent);line(g,smartLabel(c),xx+22,yy+6,ww-29,TEXT);
                     String count=""+smartCounts.getOrDefault(c,0);
                     int countY=hh>=43?yy+hh-19:yy+17;
                     g.drawString(font,count,xx+9,countY,accent,false);
@@ -148,8 +148,63 @@ swap('g.fill(12,y,width-12,y+15,c.pokemon().id().equals(geneticB)?0xff345a62:0xf
 swap('g.drawString(font,font.plainSubstrByWidth("Estimation groupes d\'œufs ; aucun IV garanti. Lecture seule.",width-24),12,height-12,0xff9caeb8,false);super.render(g,mx,my,delta);','sectionFooter(g,"Compatibilité estimée • aucun IV garanti • lecture seule");super.render(g,mx,my,delta);')
 swap('g.fill(0,0,width,height,0xff101923);g.fill(0,0,width,26,0xff182c39);g.drawString(font,"N E X U S  /  ORGANISATION",12,9,0xff79e4df,false);','sectionHeader(g,"ORGANISATION","");panel(g,8,50,width-16,112,EDGE);')
 # Avoid calling pose or render item functions on a null row; the detail path already checks this.
+# DEV17: compact navigation, purpose-built pictograms and scroll feedback.
+swap('String text=font.plainSubstrByWidth(label,Math.max(1,w-8));\n            g.drawString(font,text,x+(w-font.width(text))/2,y+(h-8)/2,!active?0xff70818b:danger?0xffffb3ac:chosen?0xff9bf5e8:0xffe4eff0,false);','''boolean nav=gridX>12&&x==14&&w==108&&y>=52&&y<=228&&!smartOpen&&!teamOpen&&!detailsOpen&&!profilesOpen&&!genetics&&!organizing;
+            int color=!active?0xff70818b:danger?0xffffb3ac:chosen?0xff9bf5e8:0xffe4eff0;
+            String text=font.plainSubstrByWidth(label,Math.max(1,w-(nav?25:8)));
+            if(nav)drawNavIcon(g,navKind(label),x+6,y+5,chosen||hot?ACCENT:0xff94aeb8);
+            g.drawString(font,text,nav?x+21:x+(w-font.width(text))/2,y+(h-8)/2,color,false);''')
+swap('btn("Boîtes intelligentes",14,74,108,this::openSmart);','btn("Boîtes auto",14,74,108,this::openSmart);')
+swap('private int toolbarY(int y){return y+(gridX==12?24:0);}', 'private int toolbarY(int y){return y-Math.max(0,(y-30)/24)*2+(gridX==12?24:0);}')
+swap('top=(advanced?224:128)+(gridX==12?24:0);','top=(advanced?210:122)+(gridX==12?24:0);')
+swap('    private static final int PANEL=', '''    private int navKind(String label){
+        if(label.equals("Stockage"))return 0;
+        if(label.startsWith("Boîtes"))return 1;
+        if(label.equals("Dossiers"))return 2;
+        if(label.equals("Génétique"))return 3;
+        if(label.equals("Profils"))return 4;
+        if(label.startsWith("Vue"))return 5;
+        if(label.startsWith("Fiche"))return 6;
+        if(label.equals("Équipe"))return 7;
+        return 8;
+    }
+    private int categoryIcon(SmartViews.Category c){return switch(c){case ALL->0;case SHINY->9;case PERFECT->10;case BREEDERS->3;case FAVORITES->9;case GOAL,NEAR_GOAL->11;};}
+    private void drawNavIcon(GuiGraphics g,int kind,int x,int y,int c){
+        // Native pixel pictograms, no external textures.
+        String[] pattern=switch(kind){
+            case 0->new String[]{"1111111111","1000000001","1011111101","1000000001","1111111111","1000000001","1011111101","1000000001","1111111111","0000000000"};
+            case 1->new String[]{"1100110011","1100110011","0000000000","1100110011","1100110011","0000000000","1100110011","1100110011","0000000000","0000000000"};
+            case 2->new String[]{"1111000000","1001111111","1000000001","1111111111","1000000001","1000000001","1000000001","1000000001","1111111111","0000000000"};
+            case 3->new String[]{"1000000001","0100000010","0011111100","0001001000","0000110000","0000110000","0001001000","0011111100","0100000010","1000000001"};
+            case 4->new String[]{"0111111110","0100000010","0101111010","0100000010","0101111010","0100000010","0101111010","0100000010","0111111110","0000000000"};
+            case 5->new String[]{"1101111111","1100000000","0000000000","1101111111","1100000000","0000000000","1101111111","1100000000","0000000000","0000000000"};
+            case 6->new String[]{"1111111111","1000000001","1011001101","1011001101","1000000001","1011111101","1000000001","1111111111","0000000000","0000000000"};
+            case 7->new String[]{"0110110110","1111111111","0110110110","0000000000","0110110110","1111111111","0110110110","0000000000","0000000000","0000000000"};
+            case 8->new String[]{"0001100000","0001100000","1111111111","0001100000","0000000000","0000001100","1111111111","0000001100","0000001100","0000000000"};
+            case 9->new String[]{"0000100000","0000100000","0001110000","0011111000","1111111110","0011111000","0001110000","0000100000","0000100000","0000000000"};
+            case 10->new String[]{"0011111100","0110000110","1100000011","1101111011","0110000110","0010000100","0001001000","0000110000","0000000000","0000000000"};
+            default->new String[]{"0011111100","0100000010","1011111101","1010000101","1010110101","1010110101","1010000101","1011111101","0100000010","0011111100"};
+        };
+        for(int yy=0;yy<pattern.length;yy++)for(int xx=0;xx<pattern[yy].length();xx++)if(pattern[yy].charAt(xx)=='1')g.fill(x+xx,y+yy,x+xx+1,y+yy+1,c);
+    }
+    private static final int PANEL=''')
+swap('        if(height>top+46)g.disableScissor();','''        if(height>top+46)g.disableScissor();
+        int totalRows=(Math.max(0,count())+Math.max(1,columns)-1)/Math.max(1,columns);
+        int track=height-top-46;
+        if(totalRows>visibleRows&&track>0&&visibleRows>0){
+            int thumb=Math.min(track,Math.max(9,track*visibleRows/totalRows));
+            int offset=(track-thumb)*scroll/Math.max(1,totalRows-visibleRows);
+            g.fill(width-8,top,width-5,top+track,0xff293d49);
+            g.fill(width-8,top+offset,width-5,top+offset+thumb,ACCENT);
+        }''')
+swap('String status=loading?"Chargement…":data.size()+" / "+capacity;', 'String status=loading?"Chargement…":data.size()+" / "+capacity;')
+swap('g.drawString(font,status,width-12-font.width(status),9,0xffc7dce2,false);','''g.drawString(font,status,width-12-font.width(status),9,0xffc7dce2,false);
+        int meterX=width-12-font.width(status)-68;
+        if(meterX>125&&!loading)meter(g,meterX,11,60,4,data.size(),capacity,ACCENT);
+        if(meterX>230)line(g,"STOCKAGE  /  "+(compact?"ÉLEVAGE":"GRILLE"),105,9,meterX-112,MUTED);''')
+
 p.write_text(s)
 for f in ['build.gradle','src/main/resources/META-INF/neoforge.mods.toml']:
     p=root/f
-    p.write_text(p.read_text().replace('0.1.0-dev15','0.1.0-dev16'))
-print('NEXUS DEV16 secondary screen redesign applied')
+    p.write_text(p.read_text().replace('0.1.0-dev15','0.1.0-dev17'))
+print('NEXUS DEV17 interface refinement applied')
