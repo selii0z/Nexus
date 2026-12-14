@@ -38,6 +38,8 @@ jobs:
         run: python3 patches/rc3_inspector.py project
       - name: Apply RC4 native PC frame and party panel
         run: python3 patches/rc4_native_pc.py project
+      - name: Apply RC5 native controls and wallpapers
+        run: python3 patches/rc5_wallpapers.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -53,6 +55,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc4-jar
+          name: NEXUS-rc5-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
