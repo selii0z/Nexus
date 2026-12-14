@@ -34,6 +34,8 @@ jobs:
         run: python3 patches/rc1_layout.py project
       - name: Apply RC2 collection-first redesign
         run: python3 patches/rc2_collection.py project
+      - name: Apply RC3 Cobblemon-style inspector
+        run: python3 patches/rc3_inspector.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -49,6 +51,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc2-jar
+          name: NEXUS-rc3-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
