@@ -20,6 +20,8 @@ jobs:
           unzip -q NEXUS-dev13-sources.zip -d project
       - name: Apply DEV15 interface redesign
         run: python3 patches/dev15_ui.py project
+      - name: Apply DEV16 secondary screen redesign
+        run: python3 patches/dev16_secondary.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,6 +37,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-dev15-jar
+          name: NEXUS-dev16-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
