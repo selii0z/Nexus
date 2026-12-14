@@ -48,10 +48,10 @@ body=body.replace('search=new EditBox(font,12,30,','search=new EditBox(font,tool
 body=body.replace('width-82,30,70','width-82,toolbarY(30),70')
 body=body.replace('(width-28)/4','(toolbarWidth()-6)/4').replace('(width-28)/3','(toolbarWidth()-4)/3').replace('(width-24)/6','toolbarWidth()/6')
 # Coordinates of all controls except the search and refresh, which are handled above.
-body=re.sub(r',((?:12|14|16|18)(?:[+][0-9]*[*]?[a-zA-Z]+(?:[*][0-9]+)?)?),((?:54|78|102|126|150|174|198)),',r',toolbarX(\1),toolbarY(\2),',body)
+body=re.sub(r',((?:12|14|16|18)(?:[+][a-zA-Z0-9*]+)?),((?:54|78|102|126|150|174|198)),',r',toolbarX(\1),toolbarY(\2),',body)
 assert 'toolbarX(12+i*w)' in body
 # Use a dedicated menu button for the automatic categories.
-head='''        gridX=width>=600&&height>=275?134:12;
+head='''        gridX=width>=600&&height>=305?134:12;
         top=(advanced?224:128)+(gridX==12?24:0);
         columns=compact?1:Math.max(1,toolbarWidth()/118);cardW=toolbarWidth()/columns;
         if(gridX==12){
