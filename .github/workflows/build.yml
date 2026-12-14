@@ -17,6 +17,19 @@ jobs:
         run: |
           test -f NEXUS-dev13-sources.zip || { echo "Upload NEXUS-dev13-sources.zip at the repository root first."; exit 1; }
           unzip -q NEXUS-dev13-sources.zip -d project
+      - name: Apply DEV14 rendering fix
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('project/src/main/java/fr/nexus/client/NexusScreen.java')
+          s = p.read_text()
+          anchor = '    @Override public boolean isPauseScreen()'
+          assert s.count(anchor) == 1
+          p.write_text(s.replace(anchor, '    @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) { /* Custom opaque background already drawn by NEXUS. */ }\n'+anchor))
+          for f in ['build.gradle', 'src/main/resources/META-INF/neoforge.mods.toml']:
+              p = Path('project') / f
+              p.write_text(p.read_text().replace('0.1.0-dev13', '0.1.0-dev14'))
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -32,6 +45,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-dev13-jar
+          name: NEXUS-dev14-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
