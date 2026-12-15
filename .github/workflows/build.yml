@@ -80,6 +80,8 @@ jobs:
           fi
       - name: Apply RC22 typography and vector icons
         run: python3 patches/rc22_typography.py project
+      - name: Apply RC23 smooth render finishing
+        run: python3 patches/rc23_render_finish.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -95,6 +97,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc22-jar
+          name: NEXUS-rc23-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
