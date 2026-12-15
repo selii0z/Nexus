@@ -84,6 +84,8 @@ jobs:
         run: python3 patches/rc23_render_finish.py project
       - name: Apply RC24 smooth panels and settings
         run: python3 patches/rc24_smooth_panels.py project
+      - name: Apply RC25 smooth search fields
+        run: python3 patches/rc25_search_fields.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -99,6 +101,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc24-jar
+          name: NEXUS-rc25-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
