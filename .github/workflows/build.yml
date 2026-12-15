@@ -64,6 +64,8 @@ jobs:
         run: python3 patches/rc16_collection_counts.py project
       - name: Apply RC17 stabilization
         run: python3 patches/rc17_stabilization.py project
+      - name: Apply RC18 continuous collection gallery
+        run: python3 patches/rc18_gallery.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -79,6 +81,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc17-jar
+          name: NEXUS-rc18-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
