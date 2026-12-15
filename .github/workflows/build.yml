@@ -48,6 +48,8 @@ jobs:
         run: python3 patches/rc8_glass.py project
       - name: Apply RC9 genetics and filter console
         run: python3 patches/rc9_genetics_filters.py project
+      - name: Apply RC10 native management panels
+        run: python3 patches/rc10_management.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -63,6 +65,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc9-jar
+          name: NEXUS-rc10-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
