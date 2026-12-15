@@ -68,6 +68,8 @@ jobs:
         run: python3 patches/rc18_gallery.py project
       - name: Apply RC19 lighter gallery controls
         run: python3 patches/rc19_light_controls.py project
+      - name: Apply RC20 gallery finishing touches
+        run: python3 patches/rc20_gallery_finish.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -83,6 +85,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc19-jar
+          name: NEXUS-rc20-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
