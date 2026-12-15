@@ -90,6 +90,8 @@ jobs:
         run: python3 patches/rc26_inspector_layout.py project
       - name: Apply RC27 visual identity
         run: python3 patches/rc27_visual_identity.py project
+      - name: Apply RC28 gallery space
+        run: python3 patches/rc28_gallery_space.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -105,6 +107,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc27-jar
+          name: NEXUS-rc28-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
