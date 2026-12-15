@@ -34,33 +34,10 @@ swap('private int preferredCardWidth(){return switch(gridMode){case 1->154;case 
 # preview grid with a single breeding button. Preserve the page-size controls.
 a=s.index('        int w=Math.max(1,(width-28)/2),h=',s.index('    private void initViews(){'))
 import re
-m=re.search(r'(?m)^        int bw=.*?/5.*?;\s*
-assert 'modeTitle' in s[a:b] and 'addRenderableWidget(b);' in s[a:b]
-s=s[:a]+'''        btn((compact?"✓ ":"")+"Élevage — valeurs IV détaillées",12,104,Math.max(1,width-24),()->chooseView(3));
-'''+s[b:]
-# No native black storage-slot grid in breeding or gallery.
-import re
-s,n=re.subn(r'(?m)^([ \t]*)textureRegion\(g,pcTexture\("pc_screen_grid"\),gridX,top,gridWidth\(\),height-46-top,0,0,160,133,160,133\);[ \t]*$',r'\1g.fill(gridX,top,gridRight(),height-46,0xff18252a);',s)
-assert n>=1,n
-# Add a small portrait before the breeding list name, using the same actual
-# Pokemon render path as the main gallery. Reserve space so labels never overlap.
-a=s.index('            String label=(selection.contains(p.id())?')
-b=s.index('\n',a)
-line=s[a:b]
-assert 'compact?cardW/3-12' in line and 'x+6,y+5' in line,line
-line=line.replace('compact?cardW/3-12','compact?cardW/3-(models?44:24)').replace('x+6,y+5','x+(compact&&models?25:6),y+5')
-s=s[:a]+'''            if(compact&&models)portraitAt(g,p,x+4,y+1,1.125f);
-'''+line+s[b:]
-# Keep a single continuous backdrop in breeding mode, with no inherited
-# inventory-cell texture. Preserve the six precise values and every action.
-p.write_text(s)
-for f in ['build.gradle','src/main/resources/META-INF/neoforge.mods.toml']:
-    q=root/f
-    q.write_text(q.read_text().replace('0.1.0-rc30','0.1.0-rc31'))
-print('NEXUS RC31: two unified gallery densities, breeding portraits, flat shadow-free panels and migrated settings')
-,s[a:])
+m=re.search(r'(?m)^        int bw=[^\n]*;',s[a:])
 assert m, 'Page size control not found'
 b=a+m.start()
+
 assert 'modeTitle' in s[a:b] and 'addRenderableWidget(b);' in s[a:b]
 s=s[:a]+'''        btn((compact?"✓ ":"")+"Élevage — valeurs IV détaillées",12,104,Math.max(1,width-24),()->chooseView(3));
 '''+s[b:]
