@@ -58,6 +58,8 @@ jobs:
         run: python3 patches/rc13_performance.py project
       - name: Apply RC14 selection scope and mutation safety
         run: python3 patches/rc14_safety.py project
+      - name: Apply RC15 detailed Pokemon cards
+        run: python3 patches/rc15_details.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -73,6 +75,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc14-jar
+          name: NEXUS-rc15-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
