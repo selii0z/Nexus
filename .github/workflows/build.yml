@@ -102,6 +102,8 @@ jobs:
         run: python3 patches/rc32_inspector_info.py project
       - name: Apply RC33 quick sorting workflows
         run: python3 patches/rc33_quick_workflows.py project
+      - name: Apply RC34 simple folders
+        run: python3 patches/rc34_simple_folders.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -117,6 +119,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc33-jar
+          name: NEXUS-rc34-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
