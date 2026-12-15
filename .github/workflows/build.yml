@@ -98,6 +98,8 @@ jobs:
         run: python3 patches/rc30_gallery_rows.py project
       - name: Apply RC31 simplified gallery and breeding portraits
         run: python3 patches/rc31_simplify_views.py project
+      - name: Apply RC32 detailed breeding information
+        run: python3 patches/rc32_inspector_info.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -113,6 +115,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc31-jar
+          name: NEXUS-rc32-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
