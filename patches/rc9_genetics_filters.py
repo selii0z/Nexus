@@ -13,8 +13,8 @@ old=s[a:b]
 # Preserve exact enum names already resolved by the previous patch.
 vals=re.search(r'var vals=new StorageView.Shiny\[\]\{[^}]+\};',old).group(0)
 sexes=re.search(r'var sexes=new StorageView.Sex\[\]\{[^}]+\};',old).group(0)
-new='''    private boolean wideFilters(){return width>=560;}
-    private int filterStep(){return wideFilters()?Math.max(34,Math.min(49,(height-80)/3)):Math.max(28,Math.min(40,(height-72)/4));}
+new='''    private boolean wideFilters(){return width>=560||(height<235&&width>=360);}
+    private int filterStep(){return wideFilters()?Math.max(34,Math.min(49,(height-80)/3)):Math.max(32,Math.min(40,(height-72)/4));}
     private int filterX(int group){return wideFilters()?12+(group%2)*((width-20)/2):12;}
     private int filterY(int group){return 52+(wideFilters()?group/2:group)*filterStep();}
     private int filterWidth(int group){return wideFilters()?(width-28)/2:width-24;}
