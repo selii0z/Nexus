@@ -12,12 +12,12 @@ def swap(a,b):
 # Keep the existing smart views available from the advanced menu.
 # renderSmart is followed by organization fields, so replace only initSmart
 # and use a guarded render path; retain original smart view as advanced mode.
-swap('private boolean smartOpen=false;', 'private boolean smartOpen=false,quickSortOpen=false;')
+swap('private boolean smartOpen=false;', 'private boolean smartOpen=false,quickSortOpen=false;\n    private String quickSortQuery="";')
 swap('    private void initSmart(){','''    private void openQuickSort(){
-        quickSortOpen=true;smartOpen=true;rebuildWidgets();
+        quickSortQuery=query;quickSortOpen=true;smartOpen=true;rebuildWidgets();
     }
     private void quickSort(int iv,boolean keepQuery){
-        String species=keepQuery?query:"";
+        String species=keepQuery?quickSortQuery:"";
         selection.clear();rangeAnchor=null;
         query=species;nature=ability=group="";minimum=iv;mask=region=0;
         onlyFavorites=goalFilter=false;folderFilter=null;sex=StorageView.Sex.ALL;
@@ -30,8 +30,8 @@ swap('    private void initSmart(){','''    private void openQuickSort(){
         btn("Retour stockage",12,29,Math.max(1,(width-28)/2),()->{smartOpen=false;quickSortOpen=false;rebuildWidgets();});
         btn("Tout afficher",16+(width-28)/2,29,Math.max(1,(width-28)/2),()->quickSort(0,false));
         var edit=smoothField(12,65,width-24,20,Component.literal("Espèce"));
-        edit.setMaxLength(100);edit.setValue(query);edit.setHint(Component.literal("Espèce (facultatif) : Blizzi, Gobou..."));
-        edit.setResponder(v->query=v);addRenderableWidget(edit);
+        edit.setMaxLength(100);edit.setValue(quickSortQuery);edit.setHint(Component.literal("Espèce (facultatif) : Blizzi, Gobou..."));
+        edit.setResponder(v->quickSortQuery=v);addRenderableWidget(edit);
         int w=Math.max(1,(width-28)/2);
         btn("Meilleurs IV d'abord",12,103,w,()->quickSort(0,true));
         btn("6 IV parfaits",16+w,103,w,()->quickSort(6,true));
