@@ -163,7 +163,7 @@ swap('    private void initSmart(){','''    private boolean cleanupOpen=false,cl
     private void closeCleanup(){
         cleanupOpen=false;smartOpen=false;cleanupSource=null;rebuildWidgets();
     }
-    private int cleanupRows(){return Math.max(1,(height-180)/22);}
+    private int cleanupRows(){return Math.max(1,(height-192)/22);}
     private void invalidateCleanup(){cleanupSource=null;cleanupPage=0;}
     private void refreshCleanup(){
         long now=System.currentTimeMillis();
