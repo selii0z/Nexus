@@ -84,8 +84,10 @@ swap('private int cleanupRows(){return Math.max(1,(height-208)/CLEANUP_STEP);}',
      'private int cleanupRows(){return Math.max(1,(height-CLEANUP_TOP-44)/CLEANUP_STEP);}')
 swap('''        String q=StorageView.normalize(cleanupQuery);
         cleanupCandidates=data.stream()''','''        cleanupCandidates=data.stream()''')
-swap('''            .filter(p->StorageView.normalize(name(p)).contains(q)||StorageView.normalize(p.fallback()).contains(q))''',
-     '''            .filter(p->fr.nexus.core.CleanupFilter.ivMatches(cleanupIVMask,p.perfect()))
+swap('''            .filter(p->p.perfect()<protectionThreshold)
+            .filter(p->StorageView.normalize(name(p)).contains(q)||StorageView.normalize(p.fallback()).contains(q))''',
+     '''            .filter(p->p.perfect()<protectionThreshold)
+            .filter(p->fr.nexus.core.CleanupFilter.ivMatches(cleanupIVMask,p.perfect()))
             .filter(p->fr.nexus.core.CleanupFilter.sexMatches(cleanupSex,p.gender()))
             .filter(p->fr.nexus.core.CleanupFilter.exact(cleanupQuery,name(p),p.fallback(),p.speciesId(),p.speciesId().substring(p.speciesId().lastIndexOf(':')+1)))
             .filter(p->fr.nexus.core.CleanupFilter.exact(cleanupNature,p.nature(),localized("nature",p.nature())))
