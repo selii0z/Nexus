@@ -122,7 +122,7 @@ swap('String key=p.getSpecies().getTranslatedName().getContents() instanceof net
             rows.add''')
 swap('p.heldItem().getItem()).toString()));','p.heldItem().getItem()).toString(),date.time(),date.hatched(),releaseSafe(p,organization)));')
 swap('b.writeUtf(row.heldItemId(),256);}','b.writeUtf(row.heldItemId(),256);b.writeLong(row.acquiredAt());b.writeBoolean(row.hatched());b.writeBoolean(row.releaseSafe());}')
-swap('b.readBoolean(),b.readUtf(256)));','b.readBoolean(),b.readUtf(256),b.readLong(),b.readBoolean(),b.readBoolean()));')
+swap('speciesId,aspects,b.readUtf(32),b.readBoolean(),b.readUtf(256)));','speciesId,aspects,b.readUtf(32),b.readBoolean(),b.readUtf(256),b.readLong(),b.readBoolean(),b.readBoolean()));')
 # Extend the existing confirmed release request. Old manual release remains
 # opt-in; date-based cleanup always requires a valid recorded acquisition.
 swap('public record ReleaseRequest(UUID token,int threshold,List<MovePlan.Entry> entries) implements CustomPacketPayload {','''public record ReleaseRequest(UUID token,int threshold,List<MovePlan.Entry> entries,int hours,boolean hatchOnly) implements CustomPacketPayload {
