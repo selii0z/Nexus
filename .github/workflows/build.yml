@@ -116,6 +116,8 @@ jobs:
         run: python3 patches/rc39_parent_items.py project
       - name: Apply RC40 partner layout
         run: python3 patches/rc40_partner_layout.py project
+      - name: Apply RC41 protected date-based cleanup
+        run: python3 patches/rc41_cleanup.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -131,6 +133,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc40-jar
+          name: NEXUS-rc41-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
