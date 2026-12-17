@@ -122,6 +122,8 @@ jobs:
         run: python3 patches/rc42_cleanup_review.py project
       - name: Apply RC43 cleanup IV cells
         run: python3 patches/rc43_cleanup_iv_cells.py project
+      - name: Apply RC44 release activation and results
+        run: python3 patches/rc44_release_activation.py project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -137,6 +139,6 @@ jobs:
         run: gradle build --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXUS-rc43-jar
+          name: NEXUS-rc44-jar
           path: project/build/libs/*.jar
           if-no-files-found: error
